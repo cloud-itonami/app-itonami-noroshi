@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-noroshi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.noroshiphotonicisac.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-noroshi")
+  (:iri-base "https://itonami.cloud/ns/noroshi-photonic-isac#")
+
+  (class :noroshi-photonic-isac/PhotonicDevice
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/deviceName :noroshi-photonic-isac/wavelengthNm :noroshi-photonic-isac/modulationFormat :noroshi-photonic-isac/packagingType :noroshi-photonic-isac/designRevision :noroshi-photonic-isac/isProductionReady])
+    (:invariant "A PhotonicDevice must have at least one OpticalLinkBudget with linkMarginDb > 0 before it can be marked isProductionReady.")
+    (:meaning "Governance charter for photonic device lifecycle management"))
+
+  (class :noroshi-photonic-isac/IsacWaveform
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/waveformName :noroshi-photonic-isac/subcarrierCount :noroshi-photonic-isac/symbolDurationUs :noroshi-photonic-isac/carrierFrequencyHz :noroshi-photonic-isac/sensingRangeKm :noroshi-photonic-isac/communicationCapacityGbps])
+    (:invariant "An IsacWaveform's sensingRangeKm must be positive and its communicationCapacityGbps must be non-negative; subcarrierCount must be a power of")
+    (:meaning "Ensures waveform definitions remain consistent with sensing and communication constraints"))
+
+  (class :noroshi-photonic-isac/OpticalLinkBudget
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/linkDistanceKm :noroshi-photonic-isac/dataRateGbps :noroshi-photonic-isac/linkMarginDb :noroshi-photonic-isac/energyPerBitPj :noroshi-photonic-isac/targetBer :noroshi-photonic-isac/receiverType])
+    (:invariant "An OpticalLinkBudget must have linkMarginDb >= 0 and energyPerBitPj > 0; receiverType must be one of PIN or APD.")
+    (:meaning "Guards optical link budget calculations against physically impossible configurations"))
+
+  (class :noroshi-photonic-isac/ReliabilityQualification
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/campaignName :noroshi-photonic-isac/testPhase :noroshi-photonic-isac/sampleCount :noroshi-photonic-isac/failureCount :noroshi-photonic-isac/mtbfHours :noroshi-photonic-isac/isQualified])
+    (:invariant "A ReliabilityQualification with isQualified=true must have failureCount=0 and mtbfHours > 10000.")
+    (:meaning "Enforces reliability qualification pass criteria"))
+
+  (class :noroshi-photonic-isac/FibreLoop
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/loopName :noroshi-photonic-isac/loopLengthKm :noroshi-photonic-isac/endpointCount :noroshi-photonic-isac/signalLossDb :noroshi-photonic-isac/isActive :noroshi-photonic-isac/lastInspection])
+    (:invariant "A FibreLoop must have loopLengthKm > 0 and endpointCount >= 2; signalLossDb must be non-negative.")
+    (:meaning "Maintains physical consistency of fibre loop segments"))
+
+  (class :noroshi-photonic-isac/ActiveAlignment
+    (:extends [:kotoba/Resource])
+    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
+    (:primary-key :noroshi-photonic-isac/entityId)
+    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/alignmentStep :noroshi-photonic-isac/alignmentOffsetUm :noroshi-photonic-isac/couplingEfficiencyDb :noroshi-photonic-isac/yieldRate :noroshi-photonic-isac/isAligned :noroshi-photonic-isac/alignmentDate])
+    (:invariant "An ActiveAlignment with isAligned=true must have alignmentOffsetUm < 0.1 and couplingEfficiencyDb > 0.")
+    (:meaning "Guards the active-alignment state machine transitions"))
+
+  (relation :noroshi-photonic-isac/deviceHasLinkBudget
+    (:from :noroshi-photonic-isac/PhotonicDevice)
+    (:to :noroshi-photonic-isac/OpticalLinkBudget)
+    (:foreign-key :noroshi-photonic-isac/entityId))
+
+  (relation :noroshi-photonic-isac/deviceUsesWaveform
+    (:from :noroshi-photonic-isac/PhotonicDevice)
+    (:to :noroshi-photonic-isac/IsacWaveform)
+    (:foreign-key :noroshi-photonic-isac/entityId))
+
+  (relation :noroshi-photonic-isac/deviceQualificationRecord
+    (:from :noroshi-photonic-isac/PhotonicDevice)
+    (:to :noroshi-photonic-isac/ReliabilityQualification)
+    (:foreign-key :noroshi-photonic-isac/entityId))
+
+  (relation :noroshi-photonic-isac/fibreLoopCarriesDevice
+    (:from :noroshi-photonic-isac/FibreLoop)
+    (:to :noroshi-photonic-isac/PhotonicDevice)
+    (:foreign-key :noroshi-photonic-isac/entityId))
+
+  (relation :noroshi-photonic-isac/deviceAlignmentProcess
+    (:from :noroshi-photonic-isac/PhotonicDevice)
+    (:to :noroshi-photonic-isac/ActiveAlignment)
+    (:foreign-key :noroshi-photonic-isac/entityId))
+
+  (action :noroshi-photonic-isac/compute-link-budget
+    (:target :noroshi-photonic-isac/OpticalLinkBudget)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba."))
+
+  (action :noroshi-photonic-isac/advance-qualification-phase
+    (:target :noroshi-photonic-isac/ReliabilityQualification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine."))
+
+  (action :noroshi-photonic-isac/run-active-alignment
+    (:target :noroshi-photonic-isac/ActiveAlignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell."))
+
+  (action :noroshi-photonic-isac/register-isac-waveform
+    (:target :noroshi-photonic-isac/IsacWaveform)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations."))
+
+  (action :noroshi-photonic-isac/inspect-fibre-loop
+    (:target :noroshi-photonic-isac/FibreLoop)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell."))
+
+)
