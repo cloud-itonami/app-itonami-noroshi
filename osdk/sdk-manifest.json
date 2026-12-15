@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-noroshi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNoroshi",
+  "ontologySha256": "ea4ab2ac460a52463398a82f29c0ead3a5aab5f50613e8dc42cff4fefa268a77",
+  "ontologyMetadataSha256": "a3ffa1d01bc382b425f949237c2631ae6b76fef130185a4ca14267b3af4a0987",
+  "sdkTreeSha256": "13e148da8fe04a8b7adbed80fae526ec0bcddefa4372ad62cf5e5fb6b75d5988",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1bcd0f6b30a16a1c35145307382e2afba2ea4aba3714dfb3d59c6e1a34b6c12f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "68d53144878d00698330751dc5db076adcd61e7904caa434e18626c0a49df42d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "539617e1916e66ee0bc43b71b62c45625af83f9842ded1fe978667980ad891b5"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceQualificationPhase.ts",
+      "sha256": "ee4a99e044043f208ac2ddaf5350cdda8b3785a9343f5f871ba89c02e671bc4e"
+    },
+    {
+      "path": "sdk/ontology/actions/computeLinkBudget.ts",
+      "sha256": "04cd6cce7d69be1bbe9a926d14178b130f8ab314a8c7827bbf88dfb5a9fe9252"
+    },
+    {
+      "path": "sdk/ontology/actions/inspectFibreLoop.ts",
+      "sha256": "abddacc1886fa438f797fa19530fa3dfe2e481f8467632c74749ea2822e3a5f7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIsacWaveform.ts",
+      "sha256": "ad077919d0b889991f408989ed5183efcf544ca95e43bd33921032863db78f16"
+    },
+    {
+      "path": "sdk/ontology/actions/runActiveAlignment.ts",
+      "sha256": "39a625abfa387166764cfa25318eb18d102a55d97e9cba08a5a63415a1609291"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d48b1ae467ed833c309a00b9cb204796ae311fecdac19a128673ca829c0c5a86"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "35fd06e0f7a038d1b7bb612a257a360a19848f3a1087a35f887a627d0325f413"
+    },
+    {
+      "path": "sdk/ontology/objects/ActiveAlignment.ts",
+      "sha256": "2e3b43d592242ecb0dae70df8b6c7a61825eff91e7fbbbc4098b98f83e4984ca"
+    },
+    {
+      "path": "sdk/ontology/objects/FibreLoop.ts",
+      "sha256": "4fe34850013d9c95f14ee3c1d9487fbe3a8f03de65e1512b394fb7fe2ca1c549"
+    },
+    {
+      "path": "sdk/ontology/objects/IsacWaveform.ts",
+      "sha256": "5b2ba245169b750e0031e2e9d11ae0d91cbeb582c64309fa0840724ead42ee9b"
+    },
+    {
+      "path": "sdk/ontology/objects/OpticalLinkBudget.ts",
+      "sha256": "6ddaf4d2f950a3badfe9a25e2a438862952deaa0822ac3a449de8af5846fbf4e"
+    },
+    {
+      "path": "sdk/ontology/objects/PhotonicDevice.ts",
+      "sha256": "adbeb7705b81f7116796bf90d24f7cd6848464bce1c5631decbcc7ac8c7a11c8"
+    },
+    {
+      "path": "sdk/ontology/objects/ReliabilityQualification.ts",
+      "sha256": "931755eb38369d76dd110eca7fbfac7f9cd02a2b5b6b635c7f211e3177bf93cc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
