@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-qualification-phase": {
       "apiName": "advance-qualification-phase",
-      "description": "Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.",
+      "description": "Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.",
       "displayName": "Advance Qualification Phase",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "campaignName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CampaignName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -80,7 +80,7 @@
           },
           "description": "",
           "displayName": "FailureCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -127,30 +127,57 @@
           "required": false,
           "typeClasses": []
         },
-        "mtbfHours": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MtbfHours",
-          "required": false,
-          "typeClasses": []
-        },
-        "sampleCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SampleCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "testPhase": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TestPhase",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qualificationPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QualificationPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "qualifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "QualifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "testDurationHours": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TestDurationHours",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "compute-link-budget": {
       "apiName": "compute-link-budget",
-      "description": "Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.",
+      "description": "Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.",
       "displayName": "Compute Link Budget",
       "operations": [
         {
@@ -187,21 +214,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dataRateGbps": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DataRateGbps",
           "required": true,
           "typeClasses": []
         },
@@ -220,7 +256,7 @@
           },
           "description": "",
           "displayName": "EnergyPerBitPj",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -303,21 +339,39 @@
           "required": true,
           "typeClasses": []
         },
-        "linkMarginDb": {
+        "marginDb": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "LinkMarginDb",
+          "displayName": "MarginDb",
           "required": true,
           "typeClasses": []
         },
-        "receiverType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReceiverType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qFactor": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "QFactor",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +408,7 @@
     },
     "inspect-fibre-loop": {
       "apiName": "inspect-fibre-loop",
-      "description": "Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.",
+      "description": "Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.",
       "displayName": "Inspect Fibre Loop",
       "operations": [
         {
@@ -363,6 +417,24 @@
         }
       ],
       "parameters": {
+        "alignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AlignedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,15 +450,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endpointCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EndpointCount",
           "required": true,
           "typeClasses": []
         },
@@ -461,49 +524,67 @@
             }
           }
         },
-        "isActive": {
+        "insertionLossDb": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "InsertionLossDb",
+          "required": true,
+          "typeClasses": []
+        },
+        "isAligned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsAligned",
           "required": false,
           "typeClasses": []
         },
-        "lastInspection": {
+        "lastInspected": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastInspection",
+          "displayName": "LastInspected",
           "required": false,
           "typeClasses": []
         },
-        "loopLengthKm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LoopLengthKm",
-          "required": true,
-          "typeClasses": []
-        },
-        "loopName": {
+        "loopLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LoopName",
+          "displayName": "LoopLabel",
           "required": true,
           "typeClasses": []
         },
-        "signalLossDb": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "returnLossDb": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SignalLossDb",
-          "required": false,
+          "displayName": "ReturnLossDb",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +611,7 @@
     },
     "register-isac-waveform": {
       "apiName": "register-isac-waveform",
-      "description": "Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.",
+      "description": "Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.",
       "displayName": "Register ISAC Waveform",
       "operations": [
         {
@@ -539,21 +620,21 @@
         }
       ],
       "parameters": {
-        "carrierFrequencyHz": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CarrierFrequencyHz",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "communicationCapacityGbps": {
+        "commCapacityGbps": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CommunicationCapacityGbps",
+          "displayName": "CommCapacityGbps",
           "required": false,
           "typeClasses": []
         },
@@ -646,30 +727,57 @@
             }
           }
         },
-        "sensingRangeKm": {
+        "isRegistered": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "SensingRangeKm",
+          "displayName": "IsRegistered",
           "required": false,
           "typeClasses": []
         },
-        "subcarrierCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SubcarrierCount",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "symbolDurationUs": {
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sensingGainDb": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SymbolDurationUs",
+          "displayName": "SensingGainDb",
+          "required": true,
+          "typeClasses": []
+        },
+        "symbolRateGbaud": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SymbolRateGbaud",
           "required": true,
           "typeClasses": []
         },
@@ -691,12 +799,12 @@
           "required": true,
           "typeClasses": []
         },
-        "waveformName": {
+        "waveformLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WaveformName",
+          "displayName": "WaveformLabel",
           "required": true,
           "typeClasses": []
         }
@@ -706,7 +814,7 @@
     },
     "run-active-alignment": {
       "apiName": "run-active-alignment",
-      "description": "Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.",
+      "description": "Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.",
       "displayName": "Run Active Alignment",
       "operations": [
         {
@@ -715,40 +823,22 @@
         }
       ],
       "parameters": {
-        "alignmentDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AlignmentDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "alignmentOffsetUm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AlignmentOffsetUm",
-          "required": true,
-          "typeClasses": []
-        },
-        "alignmentStep": {
+        "alignmentAxis": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlignmentStep",
+          "displayName": "AlignmentAxis",
           "required": true,
           "typeClasses": []
         },
-        "couplingEfficiencyDb": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CouplingEfficiencyDb",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -840,12 +930,66 @@
             }
           }
         },
-        "isAligned": {
+        "isConverged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAligned",
+          "displayName": "IsConverged",
+          "required": false,
+          "typeClasses": []
+        },
+        "offsetUm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OffsetUm",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pidD": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PidD",
+          "required": false,
+          "typeClasses": []
+        },
+        "pidI": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PidI",
+          "required": false,
+          "typeClasses": []
+        },
+        "pidP": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PidP",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -866,15 +1010,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "yieldRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "YieldRate",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.run-active-alignment",
@@ -883,139 +1018,121 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-noroshi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActiveAlignment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "device",
-          "cardinality": "ONE",
-          "displayName": "device",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotonicDevice.device-alignment-process.ActiveAlignment",
-          "objectTypeApiName": "PhotonicDevice",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "ActiveAlignment",
         "datasources": [],
-        "description": "An active-alignment process record for precision optical coupling between a photonic die and a fibre or lens array, tracking alignment state and yield.",
+        "description": "An active-alignment procedure artifact that records the precision alignment of a photonic die to a fibre or package substrate.",
         "displayName": "Active Alignment",
         "icon": {
           "color": "#2D72D2",
@@ -1025,48 +1142,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "alignmentDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AlignmentDate",
-            "rid": "ri.ActiveAlignment.alignmentDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "alignmentOffsetUm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "AlignmentOffsetUm",
-            "rid": "ri.ActiveAlignment.alignmentOffsetUm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "alignmentStep": {
+          "alignmentAxis": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AlignmentStep",
-            "rid": "ri.ActiveAlignment.alignmentStep",
+            "displayName": "AlignmentAxis",
+            "rid": "ri.ActiveAlignment.alignmentAxis",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "couplingEfficiencyDb": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CouplingEfficiencyDb",
-            "rid": "ri.ActiveAlignment.couplingEfficiencyDb",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActiveAlignment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1133,12 +1226,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAligned": {
+          "isConverged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAligned",
-            "rid": "ri.ActiveAlignment.isAligned",
+            "displayName": "IsConverged",
+            "rid": "ri.ActiveAlignment.isConverged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "offsetUm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OffsetUm",
+            "rid": "ri.ActiveAlignment.offsetUm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActiveAlignment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pidD": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PidD",
+            "rid": "ri.ActiveAlignment.pidD",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pidI": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PidI",
+            "rid": "ri.ActiveAlignment.pidI",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pidP": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PidP",
+            "rid": "ri.ActiveAlignment.pidP",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActiveAlignment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1168,18 +1333,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "yieldRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "YieldRate",
-            "rid": "ri.ActiveAlignment.yieldRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ActiveAlignment",
@@ -1191,7 +1344,7 @@
     "FibreLoop": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,10 +1353,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "devices",
+          "apiName": "alignedDevices",
           "cardinality": "MANY",
-          "displayName": "devices",
-          "linkTypeRid": "ri.FibreLoop.fibre-loop-carries-device.PhotonicDevice",
+          "displayName": "alignedDevices",
+          "linkTypeRid": "ri.FibreLoop.fibre-loop-aligns-device.PhotonicDevice",
           "objectTypeApiName": "PhotonicDevice",
           "status": "ACTIVE"
         }
@@ -1212,7 +1365,7 @@
         "aliases": [],
         "apiName": "FibreLoop",
         "datasources": [],
-        "description": "A submarine or terrestrial fibre-optic loop segment within the watatsuna cable medium, tracking physical topology and signal integrity.",
+        "description": "A physical fibre-loop test artifact used for active-alignment and endpoint inspection within the watatsuna cable medium.",
         "displayName": "Fibre Loop",
         "icon": {
           "color": "#2D72D2",
@@ -1222,6 +1375,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "alignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AlignedAt",
+            "rid": "ri.FibreLoop.alignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FibreLoop.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1240,18 +1417,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FibreLoop.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endpointCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EndpointCount",
-            "rid": "ri.FibreLoop.endpointCount",
             "status": {
               "type": "active"
             },
@@ -1294,60 +1459,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "insertionLossDb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "InsertionLossDb",
+            "rid": "ri.FibreLoop.insertionLossDb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isAligned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.FibreLoop.isActive",
+            "displayName": "IsAligned",
+            "rid": "ri.FibreLoop.isAligned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspection": {
+          "lastInspected": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspection",
-            "rid": "ri.FibreLoop.lastInspection",
+            "displayName": "LastInspected",
+            "rid": "ri.FibreLoop.lastInspected",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loopLengthKm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LoopLengthKm",
-            "rid": "ri.FibreLoop.loopLengthKm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "loopName": {
+          "loopLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LoopName",
-            "rid": "ri.FibreLoop.loopName",
+            "displayName": "LoopLabel",
+            "rid": "ri.FibreLoop.loopLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalLossDb": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FibreLoop.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FibreLoop.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "returnLossDb": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SignalLossDb",
-            "rid": "ri.FibreLoop.signalLossDb",
+            "displayName": "ReturnLossDb",
+            "rid": "ri.FibreLoop.returnLossDb",
             "status": {
               "type": "active"
             },
@@ -1388,7 +1577,7 @@
     "IsacWaveform": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1397,12 +1586,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "device",
-          "cardinality": "ONE",
-          "displayName": "device",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotonicDevice.device-uses-waveform.IsacWaveform",
+          "apiName": "modulatingDevices",
+          "cardinality": "MANY",
+          "displayName": "modulatingDevices",
+          "linkTypeRid": "ri.IsacWaveform.waveform-modulates-device.PhotonicDevice",
           "objectTypeApiName": "PhotonicDevice",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "linkBudget",
+          "cardinality": "ONE",
+          "displayName": "linkBudget",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OpticalLinkBudget.link-budget-uses-waveform.IsacWaveform",
+          "objectTypeApiName": "OpticalLinkBudget",
           "status": "ACTIVE"
         }
       ],
@@ -1410,7 +1607,7 @@
         "aliases": [],
         "apiName": "IsacWaveform",
         "datasources": [],
-        "description": "An OFDM-JCAS integrated sensing-and-communication waveform definition enabling simultaneous data transmission and range-Doppler target detection.",
+        "description": "An integrated sensing-and-communication waveform artifact that encodes both radar-like detection and data transmission into a single optical emission.",
         "displayName": "ISAC Waveform",
         "icon": {
           "color": "#2D72D2",
@@ -1420,24 +1617,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "carrierFrequencyHz": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CarrierFrequencyHz",
-            "rid": "ri.IsacWaveform.carrierFrequencyHz",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IsacWaveform.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "communicationCapacityGbps": {
+          "commCapacityGbps": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CommunicationCapacityGbps",
-            "rid": "ri.IsacWaveform.communicationCapacityGbps",
+            "displayName": "CommCapacityGbps",
+            "rid": "ri.IsacWaveform.commCapacityGbps",
             "status": {
               "type": "active"
             },
@@ -1504,36 +1701,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sensingRangeKm": {
+          "isRegistered": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "SensingRangeKm",
-            "rid": "ri.IsacWaveform.sensingRangeKm",
+            "displayName": "IsRegistered",
+            "rid": "ri.IsacWaveform.isRegistered",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subcarrierCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SubcarrierCount",
-            "rid": "ri.IsacWaveform.subcarrierCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IsacWaveform.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "symbolDurationUs": {
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.IsacWaveform.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IsacWaveform.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sensingGainDb": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SymbolDurationUs",
-            "rid": "ri.IsacWaveform.symbolDurationUs",
+            "displayName": "SensingGainDb",
+            "rid": "ri.IsacWaveform.sensingGainDb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "symbolRateGbaud": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SymbolRateGbaud",
+            "rid": "ri.IsacWaveform.symbolRateGbaud",
             "status": {
               "type": "active"
             },
@@ -1564,12 +1797,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "waveformName": {
+          "waveformLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WaveformName",
-            "rid": "ri.IsacWaveform.waveformName",
+            "displayName": "WaveformLabel",
+            "rid": "ri.IsacWaveform.waveformLabel",
             "status": {
               "type": "active"
             },
@@ -1586,7 +1819,7 @@
     "OpticalLinkBudget": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1602,13 +1835,21 @@
           "linkTypeRid": "ri.PhotonicDevice.device-has-link-budget.OpticalLinkBudget",
           "objectTypeApiName": "PhotonicDevice",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceWaveforms",
+          "cardinality": "MANY",
+          "displayName": "sourceWaveforms",
+          "linkTypeRid": "ri.OpticalLinkBudget.link-budget-uses-waveform.IsacWaveform",
+          "objectTypeApiName": "IsacWaveform",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "OpticalLinkBudget",
         "datasources": [],
-        "description": "Computed optical link budget for a photonic communication link, including margin, energy-per-bit, and receiver sensitivity derived from Q-factor and thermal-noise analysis.",
+        "description": "Computed link-budget artifact for an optical communication link, capturing margin, energy-per-bit, and BER targets.",
         "displayName": "Optical Link Budget",
         "icon": {
           "color": "#2D72D2",
@@ -1618,24 +1859,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.OpticalLinkBudget.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OpticalLinkBudget.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dataRateGbps": {
+          "computedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "DataRateGbps",
-            "rid": "ri.OpticalLinkBudget.dataRateGbps",
+            "displayName": "ComputedAt",
+            "rid": "ri.OpticalLinkBudget.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.OpticalLinkBudget.createdAt",
             "status": {
               "type": "active"
             },
@@ -1714,24 +1967,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkMarginDb": {
+          "marginDb": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "LinkMarginDb",
-            "rid": "ri.OpticalLinkBudget.linkMarginDb",
+            "displayName": "MarginDb",
+            "rid": "ri.OpticalLinkBudget.marginDb",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiverType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiverType",
-            "rid": "ri.OpticalLinkBudget.receiverType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OpticalLinkBudget.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qFactor": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "QFactor",
+            "rid": "ri.OpticalLinkBudget.qFactor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OpticalLinkBudget.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1784,7 +2061,7 @@
     "PhotonicDevice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1801,19 +2078,20 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "waveforms",
+          "apiName": "qualificationRecords",
           "cardinality": "MANY",
-          "displayName": "waveforms",
-          "linkTypeRid": "ri.PhotonicDevice.device-uses-waveform.IsacWaveform",
-          "objectTypeApiName": "IsacWaveform",
+          "displayName": "qualificationRecords",
+          "linkTypeRid": "ri.PhotonicDevice.device-requires-qualification.ReliabilityQualification",
+          "objectTypeApiName": "ReliabilityQualification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "qualifications",
-          "cardinality": "MANY",
-          "displayName": "qualifications",
-          "linkTypeRid": "ri.PhotonicDevice.device-qualification-record.ReliabilityQualification",
-          "objectTypeApiName": "ReliabilityQualification",
+          "apiName": "waveform",
+          "cardinality": "ONE",
+          "displayName": "waveform",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IsacWaveform.waveform-modulates-device.PhotonicDevice",
+          "objectTypeApiName": "IsacWaveform",
           "status": "ACTIVE"
         },
         {
@@ -1821,16 +2099,26 @@
           "cardinality": "ONE",
           "displayName": "fibreLoop",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FibreLoop.fibre-loop-carries-device.PhotonicDevice",
+          "linkTypeRid": "ri.FibreLoop.fibre-loop-aligns-device.PhotonicDevice",
           "objectTypeApiName": "FibreLoop",
           "status": "ACTIVE"
         },
         {
-          "apiName": "alignments",
-          "cardinality": "MANY",
-          "displayName": "alignments",
-          "linkTypeRid": "ri.PhotonicDevice.device-alignment-process.ActiveAlignment",
-          "objectTypeApiName": "ActiveAlignment",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.noroshi-photonic-convergence-to-repository-anchor.PhotonicDevice",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.noroshi-photonic-convergence-to-canonical-parent.PhotonicDevice",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1838,7 +2126,7 @@
         "aliases": [],
         "apiName": "PhotonicDevice",
         "datasources": [],
-        "description": "A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence line.",
+        "description": "A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence pipeline.",
         "displayName": "Photonic Device",
         "icon": {
           "color": "#2D72D2",
@@ -1848,6 +2136,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhotonicDevice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1862,7 +2162,7 @@
           },
           "designRevision": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "DesignRevision",
             "rid": "ri.PhotonicDevice.designRevision",
@@ -1932,12 +2232,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProductionReady": {
+          "isCpo": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsProductionReady",
-            "rid": "ri.PhotonicDevice.isProductionReady",
+            "displayName": "IsCpo",
+            "rid": "ri.PhotonicDevice.isCpo",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModified": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModified",
+            "rid": "ri.PhotonicDevice.lastModified",
             "status": {
               "type": "active"
             },
@@ -1956,12 +2268,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "packagingType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PackagingType",
-            "rid": "ri.PhotonicDevice.packagingType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhotonicDevice.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhotonicDevice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2014,7 +2338,7 @@
     "ReliabilityQualification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2027,7 +2351,7 @@
           "cardinality": "ONE",
           "displayName": "device",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhotonicDevice.device-qualification-record.ReliabilityQualification",
+          "linkTypeRid": "ri.PhotonicDevice.device-requires-qualification.ReliabilityQualification",
           "objectTypeApiName": "PhotonicDevice",
           "status": "ACTIVE"
         }
@@ -2036,7 +2360,7 @@
         "aliases": [],
         "apiName": "ReliabilityQualification",
         "datasources": [],
-        "description": "A qualification campaign record for a photonic device, tracking test phases, failure rates, and pass/fail status against reliability standards.",
+        "description": "A qualification-phase artifact tracking the reliability testing and phase progression for a photonic device.",
         "displayName": "Reliability Qualification",
         "icon": {
           "color": "#2D72D2",
@@ -2046,12 +2370,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "campaignName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CampaignName",
-            "rid": "ri.ReliabilityQualification.campaignName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReliabilityQualification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2142,36 +2466,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mtbfHours": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MtbfHours",
-            "rid": "ri.ReliabilityQualification.mtbfHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sampleCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SampleCount",
-            "rid": "ri.ReliabilityQualification.sampleCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "testPhase": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TestPhase",
-            "rid": "ri.ReliabilityQualification.testPhase",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReliabilityQualification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualificationPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QualificationPhase",
+            "rid": "ri.ReliabilityQualification.qualificationPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "QualifiedAt",
+            "rid": "ri.ReliabilityQualification.qualifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReliabilityQualification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.ReliabilityQualification.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testDurationHours": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TestDurationHours",
+            "rid": "ri.ReliabilityQualification.testDurationHours",
             "status": {
               "type": "active"
             },
@@ -2208,54 +2568,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "noroshiPhotonicConvergenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "noroshiPhotonicConvergenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.noroshi-photonic-convergence-to-repository-anchor.PhotonicDevice",
+          "objectTypeApiName": "PhotonicDevice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "noroshiPhotonicConvergenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "noroshiPhotonicConvergenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.noroshi-photonic-convergence-to-canonical-parent.PhotonicDevice",
+          "objectTypeApiName": "PhotonicDevice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNoroshi",
-    "description": "Domain ontology for the noroshi photonics-electronics convergence chip actor covering silicon-photonic CPO design, ISAC waveform engineering, optical link budgeting, and reliability qualification work",
-    "displayName": "Noroshi Photonic-ISAC Ontology",
+    "description": "Governed ontology for the noroshi photonics-electronics convergence chip actor, covering silicon-photonic device design, ISAC waveform generation, optical link budgeting, fibre-loop inspection, and re",
+    "displayName": "Noroshi Photonic Convergence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-noroshi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

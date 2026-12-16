@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceQualificationPhase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    campaignName: {
-      displayName: 'CampaignName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -44,7 +44,7 @@ export namespace advanceQualificationPhase {
     failureCount: {
       displayName: 'FailureCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     governanceStatus: {
@@ -59,23 +59,41 @@ export namespace advanceQualificationPhase {
       nullable: true;
       type: 'boolean';
     };
-    mtbfHours: {
-      displayName: 'MtbfHours';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    sampleCount: {
-      displayName: 'SampleCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    testPhase: {
-      displayName: 'TestPhase';
+    qualificationPhase: {
+      displayName: 'QualificationPhase';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    qualifiedAt: {
+      displayName: 'QualifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    testDurationHours: {
+      displayName: 'TestDurationHours';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,10 @@ export namespace advanceQualificationPhase {
   };
 
   /**
-   * Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.
+   * Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.
    */
   export interface Params {
-    readonly campaignName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,23 @@ export namespace advanceQualificationPhase {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly failureCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly failureCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isQualified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly mtbfHours?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleCount: ActionParam.PrimitiveType<'integer'>;
+    readonly qualificationPhase: ActionParam.PrimitiveType<'string'>;
 
-    readonly testPhase: ActionParam.PrimitiveType<'string'>;
+    readonly qualifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly testDurationHours: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace advanceQualificationPhase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.
+     * Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceQualificationPhase.Params,
@@ -140,30 +164,33 @@ export namespace advanceQualificationPhase {
 }
 
 /**
- * Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.
+ * Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [failureCount]
+ * @param {ActionParam.PrimitiveType<"integer">} failureCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isQualified]
- * @param {ActionParam.PrimitiveType<"double">} [mtbfHours]
- * @param {ActionParam.PrimitiveType<"integer">} sampleCount
- * @param {ActionParam.PrimitiveType<"string">} testPhase
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} qualificationPhase
+ * @param {ActionParam.PrimitiveType<"timestamp">} [qualifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} testDurationHours
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceQualificationPhase extends ActionDefinition<advanceQualificationPhase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceQualificationPhase';
-    description: 'Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.';
+    description: 'Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.';
     displayName: 'Advance Qualification Phase';
     modifiedEntities: {
       ReliabilityQualification: {

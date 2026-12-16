@@ -17,7 +17,7 @@ import type {
 
 export namespace ReliabilityQualification {
   export type PropertyKeys =
-    | 'campaignName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,9 +25,12 @@ export namespace ReliabilityQualification {
     | 'failureCount'
     | 'governanceStatus'
     | 'isQualified'
-    | 'mtbfHours'
-    | 'sampleCount'
-    | 'testPhase'
+    | 'ontologyVerificationState'
+    | 'qualificationPhase'
+    | 'qualifiedAt'
+    | 'repositoryAnchorId'
+    | 'startedAt'
+    | 'testDurationHours'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,9 +42,9 @@ export namespace ReliabilityQualification {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly campaignName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +90,39 @@ export namespace ReliabilityQualification {
     /**
      *   property status: active
      *
-     *   display name: 'MtbfHours'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mtbfHours: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleCount'
+     *   display name: 'QualificationPhase'
      */
-    readonly sampleCount: $PropType['integer'] | undefined;
+    readonly qualificationPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestPhase'
+     *   display name: 'QualifiedAt'
      */
-    readonly testPhase: $PropType['string'] | undefined;
+    readonly qualifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestDurationHours'
+     */
+    readonly testDurationHours: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface ReliabilityQualification extends $ObjectTypeDefinition {
     strictProps: ReliabilityQualification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReliabilityQualification';
-    description: 'A qualification campaign record for a photonic device, tracking test phases, failure rates, and pass/fail status against reliability standards.';
+    description: 'A qualification-phase artifact tracking the reliability testing and phase progression for a photonic device.';
     displayName: 'Reliability Qualification';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface ReliabilityQualification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       device: $ObjectMetadata.Link<PhotonicDevice, false>;
@@ -168,9 +189,9 @@ export interface ReliabilityQualification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignName'
+       *   display name: 'CanonicalTargetId'
        */
-      campaignName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +237,39 @@ export interface ReliabilityQualification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MtbfHours'
+       *   display name: 'OntologyVerificationState'
        */
-      mtbfHours: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleCount'
+       *   display name: 'QualificationPhase'
        */
-      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      qualificationPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestPhase'
+       *   display name: 'QualifiedAt'
        */
-      testPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      qualifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestDurationHours'
+       */
+      testDurationHours: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

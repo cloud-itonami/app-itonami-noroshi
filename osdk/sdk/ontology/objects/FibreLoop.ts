@@ -17,25 +17,40 @@ import type {
 
 export namespace FibreLoop {
   export type PropertyKeys =
+    | 'alignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endpointCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'loopLengthKm'
-    | 'loopName'
-    | 'signalLossDb'
+    | 'insertionLossDb'
+    | 'isAligned'
+    | 'lastInspected'
+    | 'loopLabel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'returnLossDb'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly devices: PhotonicDevice.ObjectSet;
+    readonly alignedDevices: PhotonicDevice.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlignedAt'
+     */
+    readonly alignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,12 +63,6 @@ export namespace FibreLoop {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EndpointCount'
-     */
-    readonly endpointCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +84,45 @@ export namespace FibreLoop {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'InsertionLossDb'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly insertionLossDb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'IsAligned'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly isAligned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopLengthKm'
+     *   display name: 'LastInspected'
      */
-    readonly loopLengthKm: $PropType['double'] | undefined;
+    readonly lastInspected: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopName'
+     *   display name: 'LoopLabel'
      */
-    readonly loopName: $PropType['string'] | undefined;
+    readonly loopLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalLossDb'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signalLossDb: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReturnLossDb'
+     */
+    readonly returnLossDb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface FibreLoop extends $ObjectTypeDefinition {
     strictProps: FibreLoop.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FibreLoop';
-    description: 'A submarine or terrestrial fibre-optic loop segment within the watatsuna cable medium, tracking physical topology and signal integrity.';
+    description: 'A physical fibre-loop test artifact used for active-alignment and endpoint inspection within the watatsuna cable medium.';
     displayName: 'Fibre Loop';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface FibreLoop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      devices: $ObjectMetadata.Link<PhotonicDevice, true>;
+      alignedDevices: $ObjectMetadata.Link<PhotonicDevice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlignedAt'
+       */
+      alignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,12 +210,6 @@ export interface FibreLoop extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EndpointCount'
-       */
-      endpointCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +231,45 @@ export interface FibreLoop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'InsertionLossDb'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      insertionLossDb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'IsAligned'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isAligned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopLengthKm'
+       *   display name: 'LastInspected'
        */
-      loopLengthKm: $PropertyDef<'double', 'nullable', 'single'>;
+      lastInspected: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopName'
+       *   display name: 'LoopLabel'
        */
-      loopName: $PropertyDef<'string', 'nullable', 'single'>;
+      loopLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalLossDb'
+       *   display name: 'OntologyVerificationState'
        */
-      signalLossDb: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReturnLossDb'
+       */
+      returnLossDb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

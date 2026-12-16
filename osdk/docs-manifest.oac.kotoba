@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-noroshi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.noroshiphotonicconvergence.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-noroshi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 6760)
+    (:md/sha256 "64196679c9c6fce0fb6cea61ca82b4ca502c823c454fa7368e355eb26a27de2d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 7746)
+    (:md/sha256 "0efae45541a1911dc514e6b00a1e2545277d2bd4d4be5918567cbb456a143f48"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9550)
+    (:md/sha256 "5c7e930df163aca450d350b54a5ccd142be045d4368bd2f2b3aa36beab5c802b"))
+
+)

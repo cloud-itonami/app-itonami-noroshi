@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.noroshiphotonicisac.ontology
+(ontology cloud.itonami.noroshiphotonicconvergence.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-noroshi")
-  (:iri-base "https://itonami.cloud/ns/noroshi-photonic-isac#")
+  (:iri-base "https://itonami.cloud/ns/noroshi-photonic-convergence#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :noroshi-photonic-isac/PhotonicDevice
+  (class :noroshi-photonic-convergence/PhotonicDevice
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/deviceName :noroshi-photonic-isac/wavelengthNm :noroshi-photonic-isac/modulationFormat :noroshi-photonic-isac/packagingType :noroshi-photonic-isac/designRevision :noroshi-photonic-isac/isProductionReady])
-    (:invariant "A PhotonicDevice must have at least one OpticalLinkBudget with linkMarginDb > 0 before it can be marked isProductionReady.")
-    (:meaning "Governance charter for photonic device lifecycle management"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/deviceName :noroshi-photonic-convergence/wavelengthNm :noroshi-photonic-convergence/modulationFormat :noroshi-photonic-convergence/designRevision :noroshi-photonic-convergence/isCpo :noroshi-photonic-convergence/lastModified])
+    (:invariant "A PhotonicDevice must have a valid wavelengthNm within 1200–1600 nm and a non-empty modulationFormat before entering the link-budget pipelin")
+    (:meaning "Lexicon governing the photonic device design space"))
 
-  (class :noroshi-photonic-isac/IsacWaveform
+  (class :noroshi-photonic-convergence/IsacWaveform
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/waveformName :noroshi-photonic-isac/subcarrierCount :noroshi-photonic-isac/symbolDurationUs :noroshi-photonic-isac/carrierFrequencyHz :noroshi-photonic-isac/sensingRangeKm :noroshi-photonic-isac/communicationCapacityGbps])
-    (:invariant "An IsacWaveform's sensingRangeKm must be positive and its communicationCapacityGbps must be non-negative; subcarrierCount must be a power of")
-    (:meaning "Ensures waveform definitions remain consistent with sensing and communication constraints"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/waveformLabel :noroshi-photonic-convergence/symbolRateGbaud :noroshi-photonic-convergence/sensingGainDb :noroshi-photonic-convergence/commCapacityGbps :noroshi-photonic-convergence/isRegistered :noroshi-photonic-convergence/registeredAt])
+    (:invariant "An IsacWaveform cannot be marked isRegistered unless both sensingGainDb and commCapacityGbps are positive.")
+    (:meaning "Lexicon governing ISAC waveform registration"))
 
-  (class :noroshi-photonic-isac/OpticalLinkBudget
+  (class :noroshi-photonic-convergence/OpticalLinkBudget
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/linkDistanceKm :noroshi-photonic-isac/dataRateGbps :noroshi-photonic-isac/linkMarginDb :noroshi-photonic-isac/energyPerBitPj :noroshi-photonic-isac/targetBer :noroshi-photonic-isac/receiverType])
-    (:invariant "An OpticalLinkBudget must have linkMarginDb >= 0 and energyPerBitPj > 0; receiverType must be one of PIN or APD.")
-    (:meaning "Guards optical link budget calculations against physically impossible configurations"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/linkDistanceKm :noroshi-photonic-convergence/marginDb :noroshi-photonic-convergence/energyPerBitPj :noroshi-photonic-convergence/targetBer :noroshi-photonic-convergence/qFactor :noroshi-photonic-convergence/computedAt])
+    (:invariant "An OpticalLinkBudget must have marginDb > 0 and energyPerBitPj < 100000 before it is considered valid for deployment.")
+    (:meaning "Lexicon governing optical link budget computation"))
 
-  (class :noroshi-photonic-isac/ReliabilityQualification
+  (class :noroshi-photonic-convergence/FibreLoop
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/campaignName :noroshi-photonic-isac/testPhase :noroshi-photonic-isac/sampleCount :noroshi-photonic-isac/failureCount :noroshi-photonic-isac/mtbfHours :noroshi-photonic-isac/isQualified])
-    (:invariant "A ReliabilityQualification with isQualified=true must have failureCount=0 and mtbfHours > 10000.")
-    (:meaning "Enforces reliability qualification pass criteria"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/loopLabel :noroshi-photonic-convergence/insertionLossDb :noroshi-photonic-convergence/returnLossDb :noroshi-photonic-convergence/isAligned :noroshi-photonic-convergence/alignedAt :noroshi-photonic-convergence/lastInspected])
+    (:invariant "A FibreLoop cannot be marked isAligned unless returnLossDb < -30 dB and insertionLossDb < 3 dB.")
+    (:meaning "Lexicon governing fibre-loop inspection and alignment"))
 
-  (class :noroshi-photonic-isac/FibreLoop
+  (class :noroshi-photonic-convergence/ReliabilityQualification
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/loopName :noroshi-photonic-isac/loopLengthKm :noroshi-photonic-isac/endpointCount :noroshi-photonic-isac/signalLossDb :noroshi-photonic-isac/isActive :noroshi-photonic-isac/lastInspection])
-    (:invariant "A FibreLoop must have loopLengthKm > 0 and endpointCount >= 2; signalLossDb must be non-negative.")
-    (:meaning "Maintains physical consistency of fibre loop segments"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/qualificationPhase :noroshi-photonic-convergence/testDurationHours :noroshi-photonic-convergence/failureCount :noroshi-photonic-convergence/isQualified :noroshi-photonic-convergence/qualifiedAt :noroshi-photonic-convergence/startedAt])
+    (:invariant "A ReliabilityQualification cannot be marked isQualified unless failureCount equals zero and qualificationPhase is LIFETIME.")
+    (:meaning "Lexicon governing reliability qualification phase progression"))
 
-  (class :noroshi-photonic-isac/ActiveAlignment
+  (class :noroshi-photonic-convergence/ActiveAlignment
     (:extends [:kotoba/Resource])
-    (:implements [:noroshi-photonic-isac/DomainGovernedArtifact])
-    (:primary-key :noroshi-photonic-isac/entityId)
-    (:required [:noroshi-photonic-isac/entityId :noroshi-photonic-isac/alignmentStep :noroshi-photonic-isac/alignmentOffsetUm :noroshi-photonic-isac/couplingEfficiencyDb :noroshi-photonic-isac/yieldRate :noroshi-photonic-isac/isAligned :noroshi-photonic-isac/alignmentDate])
-    (:invariant "An ActiveAlignment with isAligned=true must have alignmentOffsetUm < 0.1 and couplingEfficiencyDb > 0.")
-    (:meaning "Guards the active-alignment state machine transitions"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :noroshi-photonic-convergence/entityId)
+    (:required [:noroshi-photonic-convergence/entityId :noroshi-photonic-convergence/alignmentAxis :noroshi-photonic-convergence/offsetUm :noroshi-photonic-convergence/pidP :noroshi-photonic-convergence/pidI :noroshi-photonic-convergence/pidD :noroshi-photonic-convergence/isConverged])
+    (:invariant "An ActiveAlignment cannot be marked isConverged unless offsetUm < 0.1 and all PID gains (pidP, pidI, pidD) are non-negative.")
+    (:meaning "Lexicon governing active-alignment convergence"))
 
-  (relation :noroshi-photonic-isac/deviceHasLinkBudget
-    (:from :noroshi-photonic-isac/PhotonicDevice)
-    (:to :noroshi-photonic-isac/OpticalLinkBudget)
-    (:foreign-key :noroshi-photonic-isac/entityId))
+  (relation :noroshi-photonic-convergence/deviceHasLinkBudget
+    (:from :noroshi-photonic-convergence/PhotonicDevice)
+    (:to :noroshi-photonic-convergence/OpticalLinkBudget)
+    (:foreign-key :noroshi-photonic-convergence/entityId))
 
-  (relation :noroshi-photonic-isac/deviceUsesWaveform
-    (:from :noroshi-photonic-isac/PhotonicDevice)
-    (:to :noroshi-photonic-isac/IsacWaveform)
-    (:foreign-key :noroshi-photonic-isac/entityId))
+  (relation :noroshi-photonic-convergence/deviceRequiresQualification
+    (:from :noroshi-photonic-convergence/PhotonicDevice)
+    (:to :noroshi-photonic-convergence/ReliabilityQualification)
+    (:foreign-key :noroshi-photonic-convergence/entityId))
 
-  (relation :noroshi-photonic-isac/deviceQualificationRecord
-    (:from :noroshi-photonic-isac/PhotonicDevice)
-    (:to :noroshi-photonic-isac/ReliabilityQualification)
-    (:foreign-key :noroshi-photonic-isac/entityId))
+  (relation :noroshi-photonic-convergence/waveformModulatesDevice
+    (:from :noroshi-photonic-convergence/IsacWaveform)
+    (:to :noroshi-photonic-convergence/PhotonicDevice)
+    (:foreign-key :noroshi-photonic-convergence/entityId))
 
-  (relation :noroshi-photonic-isac/fibreLoopCarriesDevice
-    (:from :noroshi-photonic-isac/FibreLoop)
-    (:to :noroshi-photonic-isac/PhotonicDevice)
-    (:foreign-key :noroshi-photonic-isac/entityId))
+  (relation :noroshi-photonic-convergence/fibreLoopAlignsDevice
+    (:from :noroshi-photonic-convergence/FibreLoop)
+    (:to :noroshi-photonic-convergence/PhotonicDevice)
+    (:foreign-key :noroshi-photonic-convergence/entityId))
 
-  (relation :noroshi-photonic-isac/deviceAlignmentProcess
-    (:from :noroshi-photonic-isac/PhotonicDevice)
-    (:to :noroshi-photonic-isac/ActiveAlignment)
-    (:foreign-key :noroshi-photonic-isac/entityId))
+  (relation :noroshi-photonic-convergence/linkBudgetUsesWaveform
+    (:from :noroshi-photonic-convergence/OpticalLinkBudget)
+    (:to :noroshi-photonic-convergence/IsacWaveform)
+    (:foreign-key :noroshi-photonic-convergence/entityId))
 
-  (action :noroshi-photonic-isac/compute-link-budget
-    (:target :noroshi-photonic-isac/OpticalLinkBudget)
+  (cross-relation :noroshi-photonic-convergence/noroshiPhotonicConvergenceToRepositoryAnchor
+    (:from :noroshi-photonic-convergence/PhotonicDevice)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :noroshi-photonic-convergence/repositoryAnchorId))
+
+  (cross-relation :noroshi-photonic-convergence/noroshiPhotonicConvergenceToCanonicalParent
+    (:from :noroshi-photonic-convergence/PhotonicDevice)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :noroshi-photonic-convergence/canonicalTargetId))
+
+  (action :noroshi-photonic-convergence/register-isac-waveform
+    (:target :noroshi-photonic-convergence/IsacWaveform)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba."))
+    (:meaning "Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp."))
 
-  (action :noroshi-photonic-isac/advance-qualification-phase
-    (:target :noroshi-photonic-isac/ReliabilityQualification)
+  (action :noroshi-photonic-convergence/compute-link-budget
+    (:target :noroshi-photonic-convergence/OpticalLinkBudget)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine."))
+    (:meaning "Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span."))
 
-  (action :noroshi-photonic-isac/run-active-alignment
-    (:target :noroshi-photonic-isac/ActiveAlignment)
+  (action :noroshi-photonic-convergence/inspect-fibre-loop
+    (:target :noroshi-photonic-convergence/FibreLoop)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell."))
+    (:meaning "Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected."))
 
-  (action :noroshi-photonic-isac/register-isac-waveform
-    (:target :noroshi-photonic-isac/IsacWaveform)
+  (action :noroshi-photonic-convergence/run-active-alignment
+    (:target :noroshi-photonic-convergence/ActiveAlignment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations."))
+    (:meaning "Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die."))
 
-  (action :noroshi-photonic-isac/inspect-fibre-loop
-    (:target :noroshi-photonic-isac/FibreLoop)
+  (action :noroshi-photonic-convergence/advance-qualification-phase
+    (:target :noroshi-photonic-convergence/ReliabilityQualification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell."))
+    (:meaning "Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours."))
 
 )
