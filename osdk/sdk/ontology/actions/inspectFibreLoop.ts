@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace inspectFibreLoop {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    alignedAt: {
+      displayName: 'AlignedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace inspectFibreLoop {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endpointCount: {
-      displayName: 'EndpointCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,34 +53,46 @@ export namespace inspectFibreLoop {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastInspection: {
-      displayName: 'LastInspection';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    loopLengthKm: {
-      displayName: 'LoopLengthKm';
+    insertionLossDb: {
+      displayName: 'InsertionLossDb';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    loopName: {
-      displayName: 'LoopName';
+    isAligned: {
+      displayName: 'IsAligned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastInspected: {
+      displayName: 'LastInspected';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    loopLabel: {
+      displayName: 'LoopLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    signalLossDb: {
-      displayName: 'SignalLossDb';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    returnLossDb: {
+      displayName: 'ReturnLossDb';
+      multiplicity: false;
+      nullable: false;
       type: 'double';
     };
     updatedAt: {
@@ -92,14 +110,16 @@ export namespace inspectFibreLoop {
   };
 
   /**
-   * Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.
+   * Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.
    */
   export interface Params {
+    readonly alignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly endpointCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +127,19 @@ export namespace inspectFibreLoop {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly insertionLossDb: ActionParam.PrimitiveType<'double'>;
 
-    readonly lastInspection?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isAligned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly loopLengthKm: ActionParam.PrimitiveType<'double'>;
+    readonly lastInspected?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly loopName: ActionParam.PrimitiveType<'string'>;
+    readonly loopLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly signalLossDb?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly returnLossDb: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace inspectFibreLoop {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.
+     * Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: inspectFibreLoop.Params,
@@ -140,30 +164,33 @@ export namespace inspectFibreLoop {
 }
 
 /**
- * Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.
+ * Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [alignedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} endpointCount
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspection]
- * @param {ActionParam.PrimitiveType<"double">} loopLengthKm
- * @param {ActionParam.PrimitiveType<"string">} loopName
- * @param {ActionParam.PrimitiveType<"double">} [signalLossDb]
+ * @param {ActionParam.PrimitiveType<"double">} insertionLossDb
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAligned]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspected]
+ * @param {ActionParam.PrimitiveType<"string">} loopLabel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} returnLossDb
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface inspectFibreLoop extends ActionDefinition<inspectFibreLoop.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'inspectFibreLoop';
-    description: 'Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.';
+    description: 'Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.';
     displayName: 'Inspect Fibre Loop';
     modifiedEntities: {
       FibreLoop: {

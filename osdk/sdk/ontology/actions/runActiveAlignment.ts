@@ -11,29 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runActiveAlignment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alignmentDate: {
-      displayName: 'AlignmentDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    alignmentOffsetUm: {
-      displayName: 'AlignmentOffsetUm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    alignmentStep: {
-      displayName: 'AlignmentStep';
+    alignmentAxis: {
+      displayName: 'AlignmentAxis';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    couplingEfficiencyDb: {
-      displayName: 'CouplingEfficiencyDb';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -65,11 +53,47 @@ export namespace runActiveAlignment {
       nullable: false;
       type: 'string';
     };
-    isAligned: {
-      displayName: 'IsAligned';
+    isConverged: {
+      displayName: 'IsConverged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    offsetUm: {
+      displayName: 'OffsetUm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pidD: {
+      displayName: 'PidD';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    pidI: {
+      displayName: 'PidI';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    pidP: {
+      displayName: 'PidP';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,25 +107,15 @@ export namespace runActiveAlignment {
       nullable: false;
       type: 'string';
     };
-    yieldRate: {
-      displayName: 'YieldRate';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
   };
 
   /**
-   * Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.
+   * Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.
    */
   export interface Params {
-    readonly alignmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly alignmentAxis: ActionParam.PrimitiveType<'string'>;
 
-    readonly alignmentOffsetUm: ActionParam.PrimitiveType<'double'>;
-
-    readonly alignmentStep: ActionParam.PrimitiveType<'string'>;
-
-    readonly couplingEfficiencyDb: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,19 +127,29 @@ export namespace runActiveAlignment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAligned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isConverged?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly offsetUm: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pidD?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly pidI?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly pidP: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly yieldRate?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.
+     * Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runActiveAlignment.Params,
@@ -140,30 +164,33 @@ export namespace runActiveAlignment {
 }
 
 /**
- * Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.
+ * Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [alignmentDate]
- * @param {ActionParam.PrimitiveType<"double">} alignmentOffsetUm
- * @param {ActionParam.PrimitiveType<"string">} alignmentStep
- * @param {ActionParam.PrimitiveType<"double">} couplingEfficiencyDb
+ * @param {ActionParam.PrimitiveType<"string">} alignmentAxis
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAligned]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConverged]
+ * @param {ActionParam.PrimitiveType<"double">} offsetUm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [pidD]
+ * @param {ActionParam.PrimitiveType<"double">} [pidI]
+ * @param {ActionParam.PrimitiveType<"double">} pidP
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [yieldRate]
  */
 export interface runActiveAlignment extends ActionDefinition<runActiveAlignment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runActiveAlignment';
-    description: 'Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.';
+    description: 'Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.';
     displayName: 'Run Active Alignment';
     modifiedEntities: {
       ActiveAlignment: {

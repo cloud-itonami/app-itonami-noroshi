@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeLinkBudget {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dataRateGbps: {
-      displayName: 'DataRateGbps';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -32,7 +38,7 @@ export namespace computeLinkBudget {
     energyPerBitPj: {
       displayName: 'EnergyPerBitPj';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     entityId: {
@@ -59,14 +65,26 @@ export namespace computeLinkBudget {
       nullable: false;
       type: 'double';
     };
-    linkMarginDb: {
-      displayName: 'LinkMarginDb';
+    marginDb: {
+      displayName: 'MarginDb';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    receiverType: {
-      displayName: 'ReceiverType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    qFactor: {
+      displayName: 'QFactor';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,16 +110,18 @@ export namespace computeLinkBudget {
   };
 
   /**
-   * Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.
+   * Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dataRateGbps: ActionParam.PrimitiveType<'double'>;
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly energyPerBitPj?: ActionParam.PrimitiveType<'double'> | null;
+    readonly energyPerBitPj: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -111,9 +131,13 @@ export namespace computeLinkBudget {
 
     readonly linkDistanceKm: ActionParam.PrimitiveType<'double'>;
 
-    readonly linkMarginDb: ActionParam.PrimitiveType<'double'>;
+    readonly marginDb: ActionParam.PrimitiveType<'double'>;
 
-    readonly receiverType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly qFactor?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetBer?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -125,7 +149,7 @@ export namespace computeLinkBudget {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.
+     * Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeLinkBudget.Params,
@@ -140,22 +164,25 @@ export namespace computeLinkBudget {
 }
 
 /**
- * Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.
+ * Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} dataRateGbps
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} [energyPerBitPj]
+ * @param {ActionParam.PrimitiveType<"double">} energyPerBitPj
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} linkDistanceKm
- * @param {ActionParam.PrimitiveType<"double">} linkMarginDb
- * @param {ActionParam.PrimitiveType<"string">} [receiverType]
+ * @param {ActionParam.PrimitiveType<"double">} marginDb
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [qFactor]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [targetBer]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace computeLinkBudget {
 export interface computeLinkBudget extends ActionDefinition<computeLinkBudget.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeLinkBudget';
-    description: 'Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.';
+    description: 'Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.';
     displayName: 'Compute Link Budget';
     modifiedEntities: {
       OpticalLinkBudget: {

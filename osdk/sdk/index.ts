@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActiveAlignment,
   FibreLoop,
+  RepositoryAnchor,
   IsacWaveform,
+  SekaiShushuDomain,
   OpticalLinkBudget,
   PhotonicDevice,
   ReliabilityQualification,

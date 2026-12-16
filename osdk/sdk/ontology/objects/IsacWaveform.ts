@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhotonicDevice } from './PhotonicDevice.js';
+import type { OpticalLinkBudget } from './OpticalLinkBudget.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,41 @@ import type {
 
 export namespace IsacWaveform {
   export type PropertyKeys =
-    | 'carrierFrequencyHz'
-    | 'communicationCapacityGbps'
+    | 'canonicalTargetId'
+    | 'commCapacityGbps'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sensingRangeKm'
-    | 'subcarrierCount'
-    | 'symbolDurationUs'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'sensingGainDb'
+    | 'symbolRateGbaud'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waveformName';
+    | 'waveformLabel';
 
   export interface Links {
-    readonly device: $SingleLinkAccessor<PhotonicDevice>;
+    readonly linkBudget: $SingleLinkAccessor<OpticalLinkBudget>;
+    readonly modulatingDevices: PhotonicDevice.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarrierFrequencyHz'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierFrequencyHz: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommunicationCapacityGbps'
+     *   display name: 'CommCapacityGbps'
      */
-    readonly communicationCapacityGbps: $PropType['double'] | undefined;
+    readonly commCapacityGbps: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +86,39 @@ export namespace IsacWaveform {
     /**
      *   property status: active
      *
-     *   display name: 'SensingRangeKm'
+     *   display name: 'IsRegistered'
      */
-    readonly sensingRangeKm: $PropType['double'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubcarrierCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subcarrierCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SymbolDurationUs'
+     *   display name: 'RegisteredAt'
      */
-    readonly symbolDurationUs: $PropType['double'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SensingGainDb'
+     */
+    readonly sensingGainDb: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SymbolRateGbaud'
+     */
+    readonly symbolRateGbaud: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +134,9 @@ export namespace IsacWaveform {
     /**
      *   property status: active
      *
-     *   display name: 'WaveformName'
+     *   display name: 'WaveformLabel'
      */
-    readonly waveformName: $PropType['string'] | undefined;
+    readonly waveformLabel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +167,7 @@ export interface IsacWaveform extends $ObjectTypeDefinition {
     strictProps: IsacWaveform.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IsacWaveform';
-    description: 'An OFDM-JCAS integrated sensing-and-communication waveform definition enabling simultaneous data transmission and range-Doppler target detection.';
+    description: 'An integrated sensing-and-communication waveform artifact that encodes both radar-like detection and data transmission into a single optical emission.';
     displayName: 'ISAC Waveform';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface IsacWaveform extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      device: $ObjectMetadata.Link<PhotonicDevice, false>;
+      linkBudget: $ObjectMetadata.Link<OpticalLinkBudget, false>;
+      modulatingDevices: $ObjectMetadata.Link<PhotonicDevice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +192,15 @@ export interface IsacWaveform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CarrierFrequencyHz'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierFrequencyHz: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommunicationCapacityGbps'
+       *   display name: 'CommCapacityGbps'
        */
-      communicationCapacityGbps: $PropertyDef<'double', 'nullable', 'single'>;
+      commCapacityGbps: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +234,39 @@ export interface IsacWaveform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SensingRangeKm'
+       *   display name: 'IsRegistered'
        */
-      sensingRangeKm: $PropertyDef<'double', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubcarrierCount'
+       *   display name: 'OntologyVerificationState'
        */
-      subcarrierCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SymbolDurationUs'
+       *   display name: 'RegisteredAt'
        */
-      symbolDurationUs: $PropertyDef<'double', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SensingGainDb'
+       */
+      sensingGainDb: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SymbolRateGbaud'
+       */
+      symbolRateGbaud: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +282,9 @@ export interface IsacWaveform extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaveformName'
+       *   display name: 'WaveformLabel'
        */
-      waveformName: $PropertyDef<'string', 'nullable', 'single'>;
+      waveformLabel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IsacWaveform';
     status: 'ACTIVE';

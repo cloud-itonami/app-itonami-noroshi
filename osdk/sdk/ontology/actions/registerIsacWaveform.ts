@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIsacWaveform {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    carrierFrequencyHz: {
-      displayName: 'CarrierFrequencyHz';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    communicationCapacityGbps: {
-      displayName: 'CommunicationCapacityGbps';
+    commCapacityGbps: {
+      displayName: 'CommCapacityGbps';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -53,20 +53,38 @@ export namespace registerIsacWaveform {
       nullable: false;
       type: 'string';
     };
-    sensingRangeKm: {
-      displayName: 'SensingRangeKm';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'boolean';
     };
-    subcarrierCount: {
-      displayName: 'SubcarrierCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sensingGainDb: {
+      displayName: 'SensingGainDb';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    symbolDurationUs: {
-      displayName: 'SymbolDurationUs';
+    symbolRateGbaud: {
+      displayName: 'SymbolRateGbaud';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -83,8 +101,8 @@ export namespace registerIsacWaveform {
       nullable: false;
       type: 'string';
     };
-    waveformName: {
-      displayName: 'WaveformName';
+    waveformLabel: {
+      displayName: 'WaveformLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,12 +110,12 @@ export namespace registerIsacWaveform {
   };
 
   /**
-   * Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.
+   * Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.
    */
   export interface Params {
-    readonly carrierFrequencyHz?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly communicationCapacityGbps?: ActionParam.PrimitiveType<'double'> | null;
+    readonly commCapacityGbps?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,23 +127,29 @@ export namespace registerIsacWaveform {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sensingRangeKm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly subcarrierCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly symbolDurationUs: ActionParam.PrimitiveType<'double'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sensingGainDb: ActionParam.PrimitiveType<'double'>;
+
+    readonly symbolRateGbaud: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly waveformName: ActionParam.PrimitiveType<'string'>;
+    readonly waveformLabel: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.
+     * Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIsacWaveform.Params,
@@ -140,30 +164,33 @@ export namespace registerIsacWaveform {
 }
 
 /**
- * Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.
+ * Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [carrierFrequencyHz]
- * @param {ActionParam.PrimitiveType<"double">} [communicationCapacityGbps]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [commCapacityGbps]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [sensingRangeKm]
- * @param {ActionParam.PrimitiveType<"integer">} subcarrierCount
- * @param {ActionParam.PrimitiveType<"double">} symbolDurationUs
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} sensingGainDb
+ * @param {ActionParam.PrimitiveType<"double">} symbolRateGbaud
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} waveformName
+ * @param {ActionParam.PrimitiveType<"string">} waveformLabel
  */
 export interface registerIsacWaveform extends ActionDefinition<registerIsacWaveform.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIsacWaveform';
-    description: 'Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.';
+    description: 'Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.';
     displayName: 'Register ISAC Waveform';
     modifiedEntities: {
       IsacWaveform: {

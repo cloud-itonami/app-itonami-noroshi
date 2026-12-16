@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PhotonicDevice } from './PhotonicDevice.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +16,38 @@ import type {
 
 export namespace ActiveAlignment {
   export type PropertyKeys =
-    | 'alignmentDate'
-    | 'alignmentOffsetUm'
-    | 'alignmentStep'
-    | 'couplingEfficiencyDb'
+    | 'alignmentAxis'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAligned'
+    | 'isConverged'
+    | 'offsetUm'
+    | 'ontologyVerificationState'
+    | 'pidD'
+    | 'pidI'
+    | 'pidP'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'yieldRate';
+    | 'validationDigest';
 
-  export interface Links {
-    readonly device: $SingleLinkAccessor<PhotonicDevice>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlignmentDate'
+     *   display name: 'AlignmentAxis'
      */
-    readonly alignmentDate: $PropType['timestamp'] | undefined;
+    readonly alignmentAxis: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AlignmentOffsetUm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alignmentOffsetUm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AlignmentStep'
-     */
-    readonly alignmentStep: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CouplingEfficiencyDb'
-     */
-    readonly couplingEfficiencyDb: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +81,45 @@ export namespace ActiveAlignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsAligned'
+     *   display name: 'IsConverged'
      */
-    readonly isAligned: $PropType['boolean'] | undefined;
+    readonly isConverged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OffsetUm'
+     */
+    readonly offsetUm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PidD'
+     */
+    readonly pidD: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PidI'
+     */
+    readonly pidI: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PidP'
+     */
+    readonly pidP: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +132,6 @@ export namespace ActiveAlignment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YieldRate'
-     */
-    readonly yieldRate: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +162,7 @@ export interface ActiveAlignment extends $ObjectTypeDefinition {
     strictProps: ActiveAlignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActiveAlignment';
-    description: 'An active-alignment process record for precision optical coupling between a photonic die and a fibre or lens array, tracking alignment state and yield.';
+    description: 'An active-alignment procedure artifact that records the precision alignment of a photonic die to a fibre or package substrate.';
     displayName: 'Active Alignment';
     icon: {
       type: 'blueprint';
@@ -153,14 +171,12 @@ export interface ActiveAlignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      device: $ObjectMetadata.Link<PhotonicDevice, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -168,27 +184,15 @@ export interface ActiveAlignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlignmentDate'
+       *   display name: 'AlignmentAxis'
        */
-      alignmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      alignmentAxis: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AlignmentOffsetUm'
+       *   display name: 'CanonicalTargetId'
        */
-      alignmentOffsetUm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AlignmentStep'
-       */
-      alignmentStep: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CouplingEfficiencyDb'
-       */
-      couplingEfficiencyDb: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +226,45 @@ export interface ActiveAlignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAligned'
+       *   display name: 'IsConverged'
        */
-      isAligned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConverged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OffsetUm'
+       */
+      offsetUm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PidD'
+       */
+      pidD: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PidI'
+       */
+      pidI: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PidP'
+       */
+      pidP: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +277,6 @@ export interface ActiveAlignment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YieldRate'
-       */
-      yieldRate: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.ActiveAlignment';
     status: 'ACTIVE';

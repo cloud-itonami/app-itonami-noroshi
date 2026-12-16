@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-noroshi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objPhotonicDevice = defineObject({
   apiName: "PhotonicDevice",
   displayName: "Photonic Device",
   pluralDisplayName: "Photonic Devices",
-  description: "A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence line.",
+  description: "A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,13 +137,16 @@ export const objPhotonicDevice = defineObject({
     deviceName: str(),
     wavelengthNm: dbl(),
     modulationFormat: str(),
-    packagingType: str(),
-    designRevision: int(),
-    isProductionReady: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    designRevision: str(),
+    isCpo: bool(),
+    lastModified: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,25 @@ export const objIsacWaveform = defineObject({
   apiName: "IsacWaveform",
   displayName: "ISAC Waveform",
   pluralDisplayName: "ISAC Waveforms",
-  description: "An OFDM-JCAS integrated sensing-and-communication waveform definition enabling simultaneous data transmission and range-Doppler target detection.",
+  description: "An integrated sensing-and-communication waveform artifact that encodes both radar-like detection and data transmission into a single optical emission.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    waveformName: str(),
-    subcarrierCount: int(),
-    symbolDurationUs: dbl(),
-    carrierFrequencyHz: dbl(),
-    sensingRangeKm: dbl(),
-    communicationCapacityGbps: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    waveformLabel: str(),
+    symbolRateGbaud: dbl(),
+    sensingGainDb: dbl(),
+    commCapacityGbps: dbl(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,47 +184,25 @@ export const objOpticalLinkBudget = defineObject({
   apiName: "OpticalLinkBudget",
   displayName: "Optical Link Budget",
   pluralDisplayName: "Optical Link Budgets",
-  description: "Computed optical link budget for a photonic communication link, including margin, energy-per-bit, and receiver sensitivity derived from Q-factor and thermal-noise analysis.",
+  description: "Computed link-budget artifact for an optical communication link, capturing margin, energy-per-bit, and BER targets.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     linkDistanceKm: dbl(),
-    dataRateGbps: dbl(),
-    linkMarginDb: dbl(),
+    marginDb: dbl(),
     energyPerBitPj: dbl(),
     targetBer: dbl(),
-    receiverType: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objReliabilityQualification = defineObject({
-  apiName: "ReliabilityQualification",
-  displayName: "Reliability Qualification",
-  pluralDisplayName: "Reliability Qualifications",
-  description: "A qualification campaign record for a photonic device, tracking test phases, failure rates, and pass/fail status against reliability standards.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    campaignName: str(),
-    testPhase: str(),
-    sampleCount: int(),
-    failureCount: int(),
-    mtbfHours: dbl(),
-    isQualified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    qFactor: dbl(),
+    computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,22 +212,53 @@ export const objFibreLoop = defineObject({
   apiName: "FibreLoop",
   displayName: "Fibre Loop",
   pluralDisplayName: "Fibre Loops",
-  description: "A submarine or terrestrial fibre-optic loop segment within the watatsuna cable medium, tracking physical topology and signal integrity.",
+  description: "A physical fibre-loop test artifact used for active-alignment and endpoint inspection within the watatsuna cable medium.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    loopName: str(),
-    loopLengthKm: dbl(),
-    endpointCount: int(),
-    signalLossDb: dbl(),
-    isActive: bool(),
-    lastInspection: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    loopLabel: str(),
+    insertionLossDb: dbl(),
+    returnLossDb: dbl(),
+    isAligned: bool(),
+    alignedAt: ts(),
+    lastInspected: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReliabilityQualification = defineObject({
+  apiName: "ReliabilityQualification",
+  displayName: "Reliability Qualification",
+  pluralDisplayName: "Reliability Qualifications",
+  description: "A qualification-phase artifact tracking the reliability testing and phase progression for a photonic device.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    qualificationPhase: str(),
+    testDurationHours: int(),
+    failureCount: int(),
+    isQualified: bool(),
+    qualifiedAt: ts(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,22 +268,25 @@ export const objActiveAlignment = defineObject({
   apiName: "ActiveAlignment",
   displayName: "Active Alignment",
   pluralDisplayName: "Active Alignments",
-  description: "An active-alignment process record for precision optical coupling between a photonic die and a fibre or lens array, tracking alignment state and yield.",
+  description: "An active-alignment procedure artifact that records the precision alignment of a photonic die to a fibre or package substrate.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    alignmentStep: str(),
-    alignmentOffsetUm: dbl(),
-    couplingEfficiencyDb: dbl(),
-    yieldRate: dbl(),
-    isAligned: bool(),
-    alignmentDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    alignmentAxis: str(),
+    offsetUm: dbl(),
+    pidP: dbl(),
+    pidI: dbl(),
+    pidD: dbl(),
+    isConverged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -253,37 +315,14 @@ export const linkDeviceHasLinkBudget = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeviceUsesWaveform = defineLink({
-  apiName: "deviceUsesWaveform",
+export const linkDeviceRequiresQualification = defineLink({
+  apiName: "deviceRequiresQualification",
   one: {
     object: objPhotonicDevice,
     metadata: {
-      apiName: "waveforms",
-      displayName: "waveforms",
-      pluralDisplayName: "waveforms",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIsacWaveform,
-    metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkDeviceQualificationRecord = defineLink({
-  apiName: "deviceQualificationRecord",
-  one: {
-    object: objPhotonicDevice,
-    metadata: {
-      apiName: "qualifications",
-      displayName: "qualifications",
-      pluralDisplayName: "qualifications",
+      apiName: "qualificationRecords",
+      displayName: "qualificationRecords",
+      pluralDisplayName: "qualificationRecords",
       visibility: "NORMAL",
     },
   },
@@ -299,14 +338,37 @@ export const linkDeviceQualificationRecord = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFibreLoopCarriesDevice = defineLink({
-  apiName: "fibreLoopCarriesDevice",
+export const linkWaveformModulatesDevice = defineLink({
+  apiName: "waveformModulatesDevice",
+  one: {
+    object: objIsacWaveform,
+    metadata: {
+      apiName: "modulatingDevices",
+      displayName: "modulatingDevices",
+      pluralDisplayName: "modulatingDevices",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPhotonicDevice,
+    metadata: {
+      apiName: "waveform",
+      displayName: "waveform",
+      pluralDisplayName: "waveform",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkFibreLoopAlignsDevice = defineLink({
+  apiName: "fibreLoopAlignsDevice",
   one: {
     object: objFibreLoop,
     metadata: {
-      apiName: "devices",
-      displayName: "devices",
-      pluralDisplayName: "devices",
+      apiName: "alignedDevices",
+      displayName: "alignedDevices",
+      pluralDisplayName: "alignedDevices",
       visibility: "NORMAL",
     },
   },
@@ -322,97 +384,105 @@ export const linkFibreLoopCarriesDevice = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeviceAlignmentProcess = defineLink({
-  apiName: "deviceAlignmentProcess",
+export const linkLinkBudgetUsesWaveform = defineLink({
+  apiName: "linkBudgetUsesWaveform",
   one: {
-    object: objPhotonicDevice,
+    object: objOpticalLinkBudget,
     metadata: {
-      apiName: "alignments",
-      displayName: "alignments",
-      pluralDisplayName: "alignments",
+      apiName: "sourceWaveforms",
+      displayName: "sourceWaveforms",
+      pluralDisplayName: "sourceWaveforms",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objActiveAlignment,
+    object: objIsacWaveform,
     metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
+      apiName: "linkBudget",
+      displayName: "linkBudget",
+      pluralDisplayName: "linkBudget",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionComputeLinkBudget = defineCreateObjectAction({
-  objectType: objOpticalLinkBudget,
-  apiName: "compute-link-budget",
-  displayName: "Compute Link Budget",
-  description: "Recalculates the optical link budget for a photonic device using Q-factor, thermal-noise, and PIN/APD receiver models from link_budget.kotoba.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    linkDistanceKm: reqDbl(),
-    dataRateGbps: reqDbl(),
-    linkMarginDb: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "noroshiPhotonicConvergenceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "noroshiPhotonicConvergenceGovernedRecords",
+      displayName: "noroshiPhotonicConvergenceGovernedRecords",
+      pluralDisplayName: "noroshiPhotonicConvergenceGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objPhotonicDevice,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionAdvanceQualificationPhase = defineCreateObjectAction({
-  objectType: objReliabilityQualification,
-  apiName: "advance-qualification-phase",
-  displayName: "Advance Qualification Phase",
-  description: "Transitions a reliability qualification campaign to the next test phase (burn-in → HAST → ESD → final) per the reliability_qual state machine.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    campaignName: reqStr(),
-    testPhase: reqStr(),
-    sampleCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "noroshiPhotonicConvergenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "noroshiPhotonicConvergenceDomainItems",
+      displayName: "noroshiPhotonicConvergenceDomainItems",
+      pluralDisplayName: "noroshiPhotonicConvergenceDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionRunActiveAlignment = defineCreateObjectAction({
-  objectType: objActiveAlignment,
-  apiName: "run-active-alignment",
-  displayName: "Run Active Alignment",
-  description: "Initiates or advances the active-alignment state machine for a photonic device, driving precision optical coupling via the active_alignment cell.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    alignmentStep: reqStr(),
-    alignmentOffsetUm: reqDbl(),
-    couplingEfficiencyDb: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+  toMany: {
+    object: objPhotonicDevice,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterIsacWaveform = defineCreateObjectAction({
   objectType: objIsacWaveform,
   apiName: "register-isac-waveform",
   displayName: "Register ISAC Waveform",
-  description: "Registers a new OFDM-JCAS waveform definition into the ontology for use in integrated sensing-and-communication simulations.",
+  description: "Registers a new ISAC waveform into the noroshi lexicon, setting isRegistered to true and recording the registration timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    waveformName: reqStr(),
-    subcarrierCount: reqInt(),
-    symbolDurationUs: reqDbl(),
+    waveformLabel: reqStr(),
+    symbolRateGbaud: reqDbl(),
+    sensingGainDb: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeLinkBudget = defineCreateObjectAction({
+  objectType: objOpticalLinkBudget,
+  apiName: "compute-link-budget",
+  displayName: "Compute Link Budget",
+  description: "Executes the link_budget method to compute margin, energy-per-bit, and Q-factor for a given optical span.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    linkDistanceKm: reqDbl(),
+    marginDb: reqDbl(),
+    energyPerBitPj: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -425,13 +495,51 @@ export const actionInspectFibreLoop = defineCreateObjectAction({
   objectType: objFibreLoop,
   apiName: "inspect-fibre-loop",
   displayName: "Inspect Fibre Loop",
-  description: "Records a physical inspection of a fibre loop segment, updating signal-loss measurements and active status per the fibre_loop cell.",
+  description: "Runs the cable_endpoint inspection to measure insertion loss and return loss, updating lastInspected.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    loopName: reqStr(),
-    loopLengthKm: reqDbl(),
-    endpointCount: reqInt(),
+    loopLabel: reqStr(),
+    insertionLossDb: reqDbl(),
+    returnLossDb: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunActiveAlignment = defineCreateObjectAction({
+  objectType: objActiveAlignment,
+  apiName: "run-active-alignment",
+  displayName: "Run Active Alignment",
+  description: "Executes the active_alignment state machine to converge the PID-controlled alignment of a photonic die.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    alignmentAxis: reqStr(),
+    offsetUm: reqDbl(),
+    pidP: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAdvanceQualificationPhase = defineCreateObjectAction({
+  objectType: objReliabilityQualification,
+  apiName: "advance-qualification-phase",
+  displayName: "Advance Qualification Phase",
+  description: "Transitions the reliability qualification record to the next phase (HAST → ESD → LIFETIME) and increments testDurationHours.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    qualificationPhase: reqStr(),
+    testDurationHours: reqInt(),
+    failureCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

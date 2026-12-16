@@ -2,10 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OpticalLinkBudget } from './OpticalLinkBudget.js';
-import type { IsacWaveform } from './IsacWaveform.js';
 import type { ReliabilityQualification } from './ReliabilityQualification.js';
+import type { IsacWaveform } from './IsacWaveform.js';
 import type { FibreLoop } from './FibreLoop.js';
-import type { ActiveAlignment } from './ActiveAlignment.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,6 +22,7 @@ import type {
 
 export namespace PhotonicDevice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'designRevision'
     | 'deviceName'
@@ -28,22 +30,31 @@ export namespace PhotonicDevice {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProductionReady'
+    | 'isCpo'
+    | 'lastModified'
     | 'modulationFormat'
-    | 'packagingType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'wavelengthNm';
 
   export interface Links {
-    readonly alignments: ActiveAlignment.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fibreLoop: $SingleLinkAccessor<FibreLoop>;
     readonly linkBudgets: OpticalLinkBudget.ObjectSet;
-    readonly qualifications: ReliabilityQualification.ObjectSet;
-    readonly waveforms: IsacWaveform.ObjectSet;
+    readonly qualificationRecords: ReliabilityQualification.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly waveform: $SingleLinkAccessor<IsacWaveform>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,7 +66,7 @@ export namespace PhotonicDevice {
      *
      *   display name: 'DesignRevision'
      */
-    readonly designRevision: $PropType['integer'] | undefined;
+    readonly designRevision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +100,15 @@ export namespace PhotonicDevice {
     /**
      *   property status: active
      *
-     *   display name: 'IsProductionReady'
+     *   display name: 'IsCpo'
      */
-    readonly isProductionReady: $PropType['boolean'] | undefined;
+    readonly isCpo: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModified'
+     */
+    readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +118,15 @@ export namespace PhotonicDevice {
     /**
      *   property status: active
      *
-     *   display name: 'PackagingType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly packagingType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +175,7 @@ export interface PhotonicDevice extends $ObjectTypeDefinition {
     strictProps: PhotonicDevice.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhotonicDevice';
-    description: 'A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence line.';
+    description: 'A silicon-photonic or co-packaged-optics (CPO) communication chip design artifact within the noroshi convergence pipeline.';
     displayName: 'Photonic Device';
     icon: {
       type: 'blueprint';
@@ -161,22 +184,29 @@ export interface PhotonicDevice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      alignments: $ObjectMetadata.Link<ActiveAlignment, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fibreLoop: $ObjectMetadata.Link<FibreLoop, false>;
       linkBudgets: $ObjectMetadata.Link<OpticalLinkBudget, true>;
-      qualifications: $ObjectMetadata.Link<ReliabilityQualification, true>;
-      waveforms: $ObjectMetadata.Link<IsacWaveform, true>;
+      qualificationRecords: $ObjectMetadata.Link<ReliabilityQualification, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      waveform: $ObjectMetadata.Link<IsacWaveform, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,7 +218,7 @@ export interface PhotonicDevice extends $ObjectTypeDefinition {
        *
        *   display name: 'DesignRevision'
        */
-      designRevision: $PropertyDef<'integer', 'nullable', 'single'>;
+      designRevision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +252,15 @@ export interface PhotonicDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProductionReady'
+       *   display name: 'IsCpo'
        */
-      isProductionReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCpo: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModified'
+       */
+      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +270,15 @@ export interface PhotonicDevice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PackagingType'
+       *   display name: 'OntologyVerificationState'
        */
-      packagingType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhotonicDevice } from './PhotonicDevice.js';
+import type { IsacWaveform } from './IsacWaveform.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,47 @@ import type {
 
 export namespace OpticalLinkBudget {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
-    | 'dataRateGbps'
     | 'egressPermitted'
     | 'energyPerBitPj'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'linkDistanceKm'
-    | 'linkMarginDb'
-    | 'receiverType'
+    | 'marginDb'
+    | 'ontologyVerificationState'
+    | 'qFactor'
+    | 'repositoryAnchorId'
     | 'targetBer'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly device: $SingleLinkAccessor<PhotonicDevice>;
+    readonly sourceWaveforms: IsacWaveform.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DataRateGbps'
+     *   display name: 'ComputedAt'
      */
-    readonly dataRateGbps: $PropType['double'] | undefined;
+    readonly computedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +98,27 @@ export namespace OpticalLinkBudget {
     /**
      *   property status: active
      *
-     *   display name: 'LinkMarginDb'
+     *   display name: 'MarginDb'
      */
-    readonly linkMarginDb: $PropType['double'] | undefined;
+    readonly marginDb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiverType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiverType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QFactor'
+     */
+    readonly qFactor: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface OpticalLinkBudget extends $ObjectTypeDefinition {
     strictProps: OpticalLinkBudget.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OpticalLinkBudget';
-    description: 'Computed optical link budget for a photonic communication link, including margin, energy-per-bit, and receiver sensitivity derived from Q-factor and thermal-noise analysis.';
+    description: 'Computed link-budget artifact for an optical communication link, capturing margin, energy-per-bit, and BER targets.';
     displayName: 'Optical Link Budget';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface OpticalLinkBudget extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       device: $ObjectMetadata.Link<PhotonicDevice, false>;
+      sourceWaveforms: $ObjectMetadata.Link<IsacWaveform, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +192,21 @@ export interface OpticalLinkBudget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DataRateGbps'
+       *   display name: 'ComputedAt'
        */
-      dataRateGbps: $PropertyDef<'double', 'nullable', 'single'>;
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +246,27 @@ export interface OpticalLinkBudget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LinkMarginDb'
+       *   display name: 'MarginDb'
        */
-      linkMarginDb: $PropertyDef<'double', 'nullable', 'single'>;
+      marginDb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiverType'
+       *   display name: 'OntologyVerificationState'
        */
-      receiverType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QFactor'
+       */
+      qFactor: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
